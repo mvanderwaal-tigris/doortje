@@ -5,83 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doortje – een kat naast je Dock</title>
 <meta name="description" content="Doortje is een pluizige kat die naast je Dock of taakbalk woont en je herinnert om te eten, te drinken en op te staan. Gratis voor Mac en Windows.">
+<meta property="og:title" content="Doortje – een kat naast je Dock">
+<meta property="og:description" content="Een pluizige kat die je laat eten, drinken en opstaan. Gratis voor Mac en Windows.">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--sun:#ffc21a;--choc:#4f2b1b;--ink:#2a1810;--pink:#ff5da2;--blue:#2f6bff;--mint:#1fd3a0;--milk:#fff6ee;--px:"Pixelify Sans",system-ui,sans-serif}
+:root{--sun:#ffc21a;--choc:#4f2b1b;--deep:#2a1209;--ink:#2a1810;--pink:#ff5da2;--blue:#2f6bff;--mint:#1fd3a0;--ora:#ff8a00;--milk:#fff6ee;--px:"Pixelify Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
 .px{image-rendering:pixelated}
 
-/* top */
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 26px/1 var(--px)}
-.brand img{width:40px;height:40px;border-radius:10px;border:3px solid var(--choc);background:#fff}
-.top-dl{font:700 17px/1 var(--px);text-decoration:none;padding:12px 16px;border:3px solid var(--choc);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--choc)}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,14px);pointer-events:none}
+header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 20px/1 var(--px);color:var(--ink);background:#fff;border:3px solid var(--choc);border-radius:12px;padding:4px 12px 4px 4px;box-shadow:3px 3px 0 var(--choc)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.top-dl{font:700 17px/1 var(--px);text-decoration:none;padding:12px 16px;border:3px solid var(--choc);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--choc);color:var(--ink)}
+.top-dl:active{transform:translate(3px,3px);box-shadow:none}
 
-/* hero */
-.hero{text-align:center;padding-top:clamp(12px,3vw,32px)}
-h1{font:700 clamp(38px,6.5vw,72px)/1.02 var(--px);margin:0 auto 14px;max-width:16ch}
-.sub{font-size:clamp(17px,2vw,21px);max-width:44ch;margin:0 auto 28px}
+/* journey */
+#journey{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#ff9a1f}
+.scene{position:absolute;inset:0}
+.ly{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.ly canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+#flash1{background:#fff1b8}
+#flash2{background:#2f6bff}
 
-/* scene */
-.scene{position:relative;aspect-ratio:16/9;max-width:980px;margin:0 auto;border:4px solid var(--choc);border-radius:18px;overflow:hidden;background:var(--blue);box-shadow:10px 10px 0 var(--choc);text-align:left}
-.sky{position:absolute;inset:0;width:100%;height:100%}
-.menubar{position:absolute;top:0;left:0;right:0;height:7%;background:#ffffffd9;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 2%;font:500 clamp(10px,1.4vw,14px)/1 Rubik,sans-serif}
-.menubar img{height:70%;border-radius:4px}
-.menubar .l{margin-right:auto;display:flex;gap:16px;font-weight:700}
-.menubar .l span+span{font-weight:400}
-.dock{position:absolute;left:50%;bottom:3%;transform:translateX(-58%);display:flex;gap:1.2%;padding:1% 1.4%;width:46%;background:#ffffff73;border:2px solid #ffffffb3;border-radius:16px}
-.dock i{flex:1;aspect-ratio:1;border-radius:22%;box-shadow:inset 0 -4px 0 #0002}
-.taskbar{position:absolute;left:0;right:0;bottom:0;height:10%;background:#1d2a4ddd;display:none;align-items:center;justify-content:center;gap:1%}
-.taskbar i{height:62%;aspect-ratio:1;border-radius:18%;box-shadow:inset 0 -3px 0 #0003}
-.taskbar .clock{position:absolute;right:2%;color:#fff;font:500 clamp(10px,1.3vw,13px)/1.2 Rubik,sans-serif;text-align:right}
-.scene[data-os=win] .menubar,.scene[data-os=win] .dock{display:none}
-.scene[data-os=win] .taskbar{display:flex}
+.t{position:absolute;left:0;right:0;top:15%;text-align:center;padding:0 20px;opacity:0;pointer-events:none;z-index:5}
+.t h1,.t h2{font:700 clamp(40px,7.4vw,96px)/1 var(--px);margin:0 0 14px}
+.t p{font:500 clamp(18px,2.4vw,26px)/1.35 var(--px);margin:0 auto;max-width:28ch}
+#t1{top:max(9%,70px);color:var(--choc)}
+#t1 h1{font-size:clamp(64px,min(15vw,19vh),190px);letter-spacing:.01em;text-shadow:5px 5px 0 #fff1b8}
+#t1 p{text-shadow:2px 2px 0 #fff1b8}
+.scroll-hint{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px;font:700 16px/1 var(--px);color:var(--choc)}
+.scroll-hint i{width:14px;height:14px;border-right:4px solid var(--choc);border-bottom:4px solid var(--choc);transform:rotate(45deg);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
+.skip{display:inline-block;margin-top:14px;font:500 15px/1 Rubik,sans-serif;color:var(--choc)}
+#t2 p,#t2b p,#t4 p{font-size:clamp(26px,4vw,48px);max-width:20ch}
+#t3 p{font-size:clamp(22px,3.2vw,38px)}
+#t2,#t2b{color:var(--choc)}
+#t2 p,#t2b p{text-shadow:2px 2px 0 #fff1b8}
+#t3,#t4{color:var(--milk);top:auto;bottom:7%}
+#t3 p,#t4 p{text-shadow:3px 3px 0 #000a}
+#t3 .tag{display:inline-block;font:700 15px/1 var(--px);background:var(--pink);color:var(--ink);padding:8px 12px;border:3px solid var(--ink);margin-bottom:14px;transform:rotate(-2deg)}
+#t5{top:11%;color:#fff}
+#t5 h2{text-shadow:4px 4px 0 var(--choc)}
+#t5 p{text-shadow:2px 2px 0 var(--choc);max-width:32ch}
 
-.cat{all:unset;cursor:pointer;position:absolute;left:72%;bottom:3%;width:19%;aspect-ratio:1}
-.scene[data-os=win] .cat{left:auto;right:12%;bottom:10%}
+/* cat */
+.cat{all:unset;cursor:pointer;position:absolute;display:block;pointer-events:auto}
+.cat img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}
 .cat:focus-visible{outline:3px dashed #fff;outline-offset:6px;border-radius:12px}
-.basket{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:2}
-.kitty{position:absolute;left:50%;transform:translateX(-50%);z-index:1;transition:opacity .15s}
-.kitty.sleep{width:104%;bottom:5%}
-.kitty.awake{width:86%;bottom:12%}
-.zzz{position:absolute;right:4%;top:2%;font:700 clamp(14px,2vw,22px)/1 var(--px);color:#fff;z-index:3}
+.zzz{position:absolute;right:2%;top:-10%;font:700 24px/1 var(--px);color:#fff;text-shadow:2px 2px 0 var(--choc)}
 .zzz span{display:inline-block;animation:z 2.4s infinite}
 .zzz span:nth-child(2){animation-delay:.4s;font-size:.8em}.zzz span:nth-child(3){animation-delay:.8s;font-size:.6em}
-@keyframes z{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-8px);opacity:1}}
-.bubble{position:absolute;right:calc(100% - 10%);bottom:72%;width:max-content;max-width:min(260px,40vw);background:#fff;border:3px solid var(--choc);border-radius:4px;box-shadow:4px 4px 0 var(--choc);padding:8px 12px;font:700 clamp(13px,1.6vw,17px)/1.25 var(--px);z-index:4;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;pointer-events:none}
-.bubble::after{content:"";position:absolute;right:14px;bottom:-12px;width:14px;height:12px;background:#fff;border-right:3px solid var(--choc);border-bottom:3px solid var(--choc);clip-path:polygon(0 0,100% 0,100% 100%)}
+@keyframes z{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-10px);opacity:1}}
+.bubble{position:absolute;right:55%;bottom:92%;width:max-content;max-width:min(260px,58vw);background:#fff;color:var(--ink);border:3px solid var(--choc);border-radius:4px;box-shadow:4px 4px 0 var(--choc);padding:9px 13px;font:700 17px/1.25 var(--px);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;pointer-events:none;z-index:3}
+.bubble::after{content:"";position:absolute;right:12px;bottom:-12px;width:14px;height:12px;background:#fff;border-right:3px solid var(--choc);border-bottom:3px solid var(--choc);clip-path:polygon(0 0,100% 0,100% 100%)}
 .cat.on .bubble{opacity:1;transform:none}
 .cat.on .zzz{display:none}
-.hint{position:absolute;right:31%;bottom:27%;color:#fff;font:700 clamp(12px,1.6vw,17px)/1.1 var(--px);text-align:right;z-index:3;pointer-events:none}
-.scene[data-os=win] .hint{right:31%;bottom:32%}
-.hint.gone{opacity:0;transition:opacity .3s}
+.hint{position:absolute;color:#fff;font:700 17px/1.1 var(--px);text-shadow:2px 2px 0 var(--choc);pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:6}
 
-.oswitch{display:inline-flex;margin:22px auto 0;border:3px solid var(--choc);border-radius:12px;overflow:hidden;background:#fff}
-.oswitch button{all:unset;cursor:pointer;padding:10px 18px;min-height:24px;font:700 16px/1.5 var(--px)}
-.oswitch button[aria-pressed=true]{background:var(--choc);color:#fff}
-.oswitch button:focus-visible{outline:3px solid var(--blue);outline-offset:-5px}
-
-/* downloads */
-.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:30px 0 12px}
-.btn{display:inline-flex;flex-direction:column;gap:2px;padding:16px 26px;min-height:44px;border:3px solid var(--choc);border-radius:12px;background:#fff;text-decoration:none;box-shadow:6px 6px 0 var(--choc);transition:transform .1s,box-shadow .1s;text-align:left}
-.btn b{font:700 clamp(20px,2.4vw,26px)/1.15 var(--px)}
-.btn span{font-size:14px;color:#5a3a2c}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:26px 0 10px}
+.btn{display:inline-flex;flex-direction:column;gap:2px;padding:14px 24px;min-height:44px;border:3px solid var(--choc);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--choc);transition:transform .1s,box-shadow .1s;text-align:left}
+.btn b{font:700 clamp(19px,2.2vw,24px)/1.15 var(--px)}
+.btn span{font:400 14px/1.3 Rubik,sans-serif;color:#5a3a2c}
 .btn.main{background:var(--pink)}
 .btn.main span{color:var(--ink)}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--choc)}
 .btn:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--choc)}
-.btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.note{font-size:14px;color:#4a2e22;text-align:center;margin:0 0 6px}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
 
-/* reminders */
-.what{background:var(--pink);margin-top:clamp(40px,6vw,72px);padding-block:clamp(40px,6vw,72px);border-block:4px solid var(--choc)}
-h2{font:700 clamp(32px,4.5vw,48px)/1.05 var(--px);margin:0 0 26px;text-align:center}
+/* after the journey */
+.ground{height:clamp(40px,6vw,64px);background:var(--deep);margin-top:-1px}
+.what{background:var(--pink);padding-block:clamp(48px,7vw,88px);border-block:4px solid var(--choc)}
+h2.sec{font:700 clamp(32px,4.6vw,52px)/1.05 var(--px);margin:0 0 26px;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
 .card{background:#fff;border:3px solid var(--choc);border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--choc)}
 .card img{width:64px;height:64px;display:block;margin-bottom:12px}
@@ -91,26 +97,13 @@ h2{font:700 clamp(32px,4.5vw,48px)/1.05 var(--px);margin:0 0 26px;text-align:cen
 .card q::before,.card q::after{content:none}
 .more{text-align:center;margin:26px auto 0;max-width:52ch}
 
-/* end */
-.end{text-align:center;padding-block:clamp(40px,6vw,72px)}
-.end img{width:clamp(140px,20vw,200px)}
-details{max-width:56ch;margin:18px auto 0;text-align:left;font-size:15px;background:#fff8;border:2px solid var(--choc);border-radius:12px;padding:10px 16px}
-summary{cursor:pointer;font-weight:500;min-height:28px}
-details ol{margin:8px 0;padding-left:20px}
-footer{padding:18px max(5vw,16px) 26px;font-size:13px;color:#4a2e22;text-align:center;border-top:3px solid var(--choc)}
-
-@media(max-width:640px){
- .scene{aspect-ratio:4/3}
- .dock{width:62%;transform:translateX(-62%)}
- .cat{left:auto;right:3%;width:26%}
- .scene[data-os=win] .cat{right:6%;width:26%}
- .bubble{max-width:62vw}
- .hint,.scene[data-os=win] .hint{right:32%;bottom:34%}
- .menubar .l span+span{display:none}
-}
-.how{padding-block:clamp(40px,6vw,72px)}
+.how{background:var(--sun);padding-block:clamp(48px,7vw,88px)}
 .how .lead{text-align:center;max-width:50ch;margin:-12px auto 22px}
 .tabs{display:flex;justify-content:center;margin-bottom:26px}
+.oswitch{display:inline-flex;border:3px solid var(--choc);border-radius:12px;overflow:hidden;background:#fff}
+.oswitch button{all:unset;cursor:pointer;padding:10px 18px;min-height:24px;font:700 16px/1.5 var(--px)}
+.oswitch button[aria-pressed=true]{background:var(--choc);color:#fff}
+.oswitch button:focus-visible{outline:3px solid var(--blue);outline-offset:-5px}
 .steps{list-style:none;margin:0 auto;padding:0;max-width:760px;display:grid;gap:18px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:end;counter-increment:s}
 .steps li>img{width:64px;height:64px;border-radius:12px;border:3px solid var(--choc);background:#fff}
@@ -121,67 +114,63 @@ footer{padding:18px max(5vw,16px) 26px;font-size:13px;color:#4a2e22;text-align:c
 .say p{margin:0;font-size:16px}
 .say kbd{font:500 14px/1 Rubik,sans-serif;background:var(--milk);border:2px solid var(--choc);border-radius:5px;padding:2px 6px;white-space:nowrap}
 .steps[hidden]{display:none}
-@media(prefers-reduced-motion:reduce){.zzz span{animation:none;opacity:.8}.btn,.bubble,.kitty{transition:none}}
+
+.end{background:var(--choc);color:var(--milk);text-align:center;padding-block:clamp(48px,7vw,88px)}
+.end img{width:clamp(140px,20vw,200px)}
+.end .btn{border-color:var(--deep);box-shadow:6px 6px 0 var(--deep)}
+.note{font-size:14px;text-align:center;margin:0 0 6px;opacity:.9}
+details{max-width:56ch;margin:18px auto 0;text-align:left;font-size:15px;background:#ffffff12;border:2px solid #ffffff40;border-radius:12px;padding:10px 16px}
+summary{cursor:pointer;font-weight:500;min-height:28px}
+footer{background:var(--deep);color:#cdb9ad;padding:22px max(5vw,16px) 30px;font-size:13px;text-align:center}
+
+@media(prefers-reduced-motion:reduce){
+ #journey{height:auto}.stage{position:relative}
+ .zzz span,.scroll-hint i{animation:none;opacity:.8}.btn,.bubble{transition:none}
+}
 </style>
 </head>
 <body>
 
-<header class="wrap">
+<header>
 <a class="brand" href="#"><img src="hoofd.png" alt="">Doortje</a>
-<nav style="display:flex;gap:10px;align-items:center"><a class="top-dl" href="#installeren" style="background:transparent;box-shadow:none;border-color:transparent">Installeren</a><a class="top-dl" href="#download">Download</a></nav>
+<a class="top-dl" href="#download">Download</a>
 </header>
 
-<section class="hero wrap">
-<h1>Een kat naast je Dock die zegt: even drinken.</h1>
-<p class="sub">Doortje slaapt in een mandje naast je Dock of taakbalk. Ze wordt alleen wakker om je te laten eten, drinken of opstaan. Daarna kijkt ze je teleurgesteld aan.</p>
+<div id="journey">
+<div class="stage" id="stage">
+<div class="scene" id="s1"></div>
+<div class="scene" id="s2"></div>
+<div class="scene" id="s3"></div>
+<div class="flash" id="flash1"></div>
+<div class="flash" id="flash2"></div>
 
-<div class="scene" id="scene" data-os="mac">
-<svg class="sky" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
-<rect width="160" height="90" fill="#2f6bff"/>
-<rect x="0" y="62" width="160" height="28" fill="#2a5ee6"/>
-<g fill="#ffc21a"><rect x="128" y="12" width="12" height="12"/><rect x="126" y="14" width="16" height="8"/><rect x="130" y="10" width="8" height="16"/></g>
-<g fill="#fff"><rect x="14" y="16" width="22" height="5"/><rect x="18" y="12" width="12" height="4"/><rect x="10" y="20" width="30" height="4"/>
-<rect x="70" y="26" width="18" height="4"/><rect x="74" y="23" width="9" height="3"/><rect x="66" y="29" width="26" height="3"/></g>
-<g fill="#1fd3a0"><rect x="0" y="70" width="40" height="20"/><rect x="8" y="66" width="24" height="4"/><rect x="104" y="72" width="56" height="18"/><rect x="112" y="68" width="40" height="4"/><rect x="120" y="65" width="20" height="3"/></g>
-<g fill="#16b386"><rect x="0" y="80" width="160" height="10"/></g>
-</svg>
-
-<div class="menubar"><div class="l"><span>Doortje</span><span>Archief</span><span>Wijzig</span><span>Venster</span></div><img src="hoofd.png" alt=""><span id="clock1">wo 12:30</span></div>
-<div class="dock"><i style="background:#ff5da2"></i><i style="background:#fff"></i><i style="background:#1fd3a0"></i><i style="background:#ff8a00"></i><i style="background:#4f2b1b"></i><i style="background:#ffc21a"></i><i style="background:#ff3b30"></i></div>
-<div class="taskbar"><i style="background:#fff"></i><i style="background:#ff5da2"></i><i style="background:#1fd3a0"></i><i style="background:#ff8a00"></i><i style="background:#ffc21a"></i><div class="clock" id="clock2">12:30</div></div>
-
+<div class="t" id="t1" data-a="-1" data-b=".085">
+<h1>Doortje</h1>
+<p>Een kat die op je let. Of je dat nou wilt of niet.</p>
+<div class="scroll-hint">Scroll naar binnen<i></i></div><br>
+<a class="skip" href="#download">of download haar meteen</a>
+</div>
+<div class="t" id="t2" data-a=".11" data-b=".22"><p>Ergens, achter een warm raam…</p></div>
+<div class="t" id="t2b" data-a=".23" data-b=".33"><p>…zit iemand achter een scherm.</p></div>
+<div class="t" id="t3" data-a=".42" data-b=".55"><span class="tag">Drie uur later</span><p>Geen water. Geen lunch. Niet één keer opgestaan.</p></div>
+<div class="t" id="t4" data-a=".57" data-b=".68"><p>Gelukkig let er iemand op.</p></div>
+<div class="t" id="t5" data-a=".8" data-b="2">
+<h2>Maak kennis met Doortje</h2>
+<p>Ze slaapt naast je Dock of taakbalk en wordt alleen wakker om je te laten eten, drinken of opstaan.</p>
+<div class="btns" id="btns0">
+<a class="btn" id="mac0" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0-mac.dmg"><b>Download voor Mac</b><span>Gratis · 3,5 MB</span></a>
+<a class="btn" id="win0" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-x64-setup.exe"><b>Download voor Windows</b><span>Gratis · 123 MB</span></a>
+</div>
+</div>
 <div class="hint" id="hint">Klik op Doortje ↘</div>
-<button class="cat" id="cat" aria-label="Maak Doortje wakker">
-<span class="bubble" id="bubble" aria-live="polite"></span>
-<span class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
-<img class="kitty sleep" id="kitty" src="kat-slapen.png" alt="Doortje ligt te slapen in haar mandje">
-<svg class="basket" viewBox="0 0 60 26" shape-rendering="crispEdges" aria-hidden="true">
-<rect x="1" y="2" width="58" height="5" fill="#4f2b1b"/>
-<rect x="2" y="3" width="56" height="3" fill="#c98b4e"/>
-<rect x="4" y="7" width="52" height="17" fill="#4f2b1b"/>
-<rect x="5" y="7" width="50" height="16" fill="#a8703d"/>
-<g fill="#c98b4e"><rect x="5" y="8" width="7" height="3"/><rect x="15" y="8" width="7" height="3"/><rect x="25" y="8" width="7" height="3"/><rect x="35" y="8" width="7" height="3"/><rect x="45" y="8" width="7" height="3"/>
-<rect x="10" y="13" width="7" height="3"/><rect x="20" y="13" width="7" height="3"/><rect x="30" y="13" width="7" height="3"/><rect x="40" y="13" width="7" height="3"/><rect x="50" y="13" width="5" height="3"/>
-<rect x="5" y="18" width="7" height="3"/><rect x="15" y="18" width="7" height="3"/><rect x="25" y="18" width="7" height="3"/><rect x="35" y="18" width="7" height="3"/><rect x="45" y="18" width="7" height="3"/></g>
-<rect x="6" y="24" width="48" height="2" fill="#0000002e"/>
-</svg>
-</button>
+</div>
 </div>
 
-<div class="oswitch" role="group" aria-label="Bekijk op">
-<button id="osMac" aria-pressed="true">Mac</button><button id="osWin" aria-pressed="false">Windows</button>
-</div>
-
-<div id="download" class="btns">
-<a class="btn" id="mac" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0-mac.dmg"><b>Download voor Mac</b><span>macOS 14 of nieuwer · 3,5 MB · gratis</span></a>
-<a class="btn" id="win" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-x64-setup.exe"><b>Download voor Windows</b><span>Windows 10 en 11 · 123 MB · gratis</span></a>
-</div>
-<p class="note">Windows-laptop met ARM-chip (zoals Snapdragon)? <a href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-arm64-setup.exe">Download de ARM-versie</a> (117 MB).</p>
-</section>
+<div class="ground"></div>
 
 <section class="what">
 <div class="wrap">
-<h2>Ze let op je. Met tegenzin.</h2>
+<h2 class="sec">Ze let op je. Met tegenzin.</h2>
 <div class="cards">
 <div class="card"><img class="px" src="icoon-voer.png" alt=""><h3>Eten</h3><p>Rond lunchtijd komt ze uit haar mandje. Ook als je net lekker bezig bent.</p><q>Lunch. Neem wat lekkers mee voor mij.</q></div>
 <div class="card"><img class="px" src="icoon-water.png" alt=""><h3>Drinken</h3><p>Ze houdt bij wanneer je voor het laatst iets hebt gedronken. Ze vergeet niets.</p><q>Water. Nu. Ik kijk.</q></div>
@@ -191,8 +180,9 @@ footer{padding:18px max(5vw,16px) 26px;font-size:13px;color:#4a2e22;text-align:c
 </div>
 </section>
 
-<section class="how wrap" id="installeren">
-<h2>Doortje legt uit hoe je haar installeert</h2>
+<section class="how" id="installeren">
+<div class="wrap">
+<h2 class="sec">Doortje legt uit hoe je haar installeert</h2>
 <p class="lead">Ze doet dit één keer. Let dus goed op.</p>
 <div class="tabs"><div class="oswitch" role="group" aria-label="Uitleg voor"><button id="howMac" aria-pressed="true">Mac</button><button id="howWin" aria-pressed="false">Windows</button></div></div>
 
@@ -210,23 +200,23 @@ footer{padding:18px max(5vw,16px) 26px;font-size:13px;color:#4a2e22;text-align:c
 <li><img src="hoofd.png" alt=""><div class="say"><b>Klik door de installatie heen.</b><p>Kies waar ik mag wonen en klik op <kbd>Volgende</kbd> tot je bij <kbd>Voltooien</kbd> bent. Niet te lang twijfelen, ik wacht niet graag.</p></div></li>
 <li><img src="hoofd.png" alt=""><div class="say"><b>Klaar. Ik lig nu naast je taakbalk.</b><p>Mijn hoofdje vind je rechtsonder bij het klokje. Zie je het niet? Klik op het pijltje <kbd>^</kbd> ernaast. Daar stel je herinneringen en timers in. Ik ga nu slapen.</p></div></li>
 </ol>
+</div>
 </section>
 
-<section class="end wrap">
+<section class="end" id="download">
+<div class="wrap">
 <img src="kat-zitten.png" alt="Doortje zit rechtop en kijkt je aan">
-<h2>Ze ligt al klaar.</h2>
-<div class="btns" id="btns2">
-<a class="btn" id="mac2" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0-mac.dmg"><b>Download voor Mac</b><span>3,5 MB</span></a>
-<a class="btn" id="win2" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-x64-setup.exe"><b>Download voor Windows</b><span>123 MB</span></a>
+<h2 class="sec">Ze ligt al klaar.</h2>
+<div class="btns" id="btns1">
+<a class="btn" id="mac1" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0-mac.dmg"><b>Download voor Mac</b><span>macOS 14 of nieuwer · 3,5 MB · gratis</span></a>
+<a class="btn" id="win1" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-x64-setup.exe"><b>Download voor Windows</b><span>Windows 10 en 11 · 123 MB · gratis</span></a>
 </div>
+<p class="note">Windows-laptop met ARM-chip (zoals Snapdragon)? <a href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-arm64-setup.exe">Download de ARM-versie</a> (117 MB).</p>
 <details>
 <summary>Krijg je een waarschuwing bij het openen?</summary>
-<ol>
-<li><b>Mac:</b> klik op OK, ga naar Systeeminstellingen &gt; Privacy en beveiliging en klik bij Doortje op „Open toch”. Dit hoeft maar één keer.</li>
-<li><b>Windows:</b> klik op „Meer informatie” en dan op „Toch uitvoeren”.</li>
-</ol>
-Doortje is nog niet bij Apple en Microsoft geregistreerd. Ze verzamelt geen gegevens en gaat niet online. <a href="#installeren">Lees haar uitleg stap voor stap.</a>
+Doortje is nog niet bij Apple en Microsoft geregistreerd. Daarom vraagt je computer of je het zeker weet. <a href="#installeren">Doortje legt stap voor stap uit wat je dan doet.</a> Ze verzamelt geen gegevens en gaat niet online.
 </details>
+</div>
 </section>
 
 <footer>Mauw-geluid: „Meow.ogg” door Dan Crosby, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons.</footer>
@@ -234,46 +224,256 @@ Doortje is nog niet bij Apple en Microsoft geregistreerd. Ze verzamelt geen gege
 <script>
 {
 const $=id=>document.getElementById(id);
-const scene=$('scene'),cat=$('cat'),kitty=$('kitty'),bubble=$('bubble'),hint=$('hint');
-const lines=['Water. Nu. Ik kijk.','Ik werd wakker voor dit?','Hmpf.','Je zit al twee uur. Sta op.','Lunch. Ik ook, trouwens.','Ik lag net goed.','Drink. Dan ga ik weer slapen.'];
-let n=0,timer;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const journey=$('journey');
+let S,W,H,vw,vh,cx,OS=/Windows/i.test(navigator.userAgent)?'win':'mac';
+for(const k of['zitten','rekken']){const i=new Image();i.src='kat-'+k+'.png'}
 
-const setOS=os=>{
-  scene.dataset.os=os;
-  $('osMac').setAttribute('aria-pressed',os==='mac');
-  $('osWin').setAttribute('aria-pressed',os==='win');
-  $('howMac').setAttribute('aria-pressed',os==='mac');
-  $('howWin').setAttribute('aria-pressed',os==='win');
-  $('stepsMac').hidden=os!=='mac';$('stepsWin').hidden=os!=='win';
-  for(const [m,w,box] of [['mac','win','download'],['mac2','win2','btns2']]){
-    const first=os==='win'?$(w):$(m),other=os==='win'?$(m):$(w);
-    first.classList.add('main');other.classList.remove('main');$(box).prepend(first);
-  }
-};
-$('osMac').addEventListener('click',()=>setOS('mac'));
-$('osWin').addEventListener('click',()=>setOS('win'));
-$('howMac').addEventListener('click',()=>setOS('mac'));
-$('howWin').addEventListener('click',()=>setOS('win'));
-setOS(/Windows/i.test(navigator.userAgent)?'win':'mac');
+/* ---------- pixel helpers ---------- */
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const R=(g,x,y,w,h,c)=>{if(c)g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+function grad(g,x0,y0,w,h,cols){
+  x0=Math.round(x0);y0=Math.round(y0);w=Math.round(w);h=Math.round(h);if(w<1||h<1)return;
+  const img=g.createImageData(w,h),d=img.data,cs=cols.map(hex),n=cs.length-1;
+  for(let y=0;y<h;y++){const t=y/Math.max(1,h-1)*n,i=Math.min(n-1,Math.floor(t)),f=t-i;
+    for(let x=0;x<w;x++){const c=f*16>BY[((y+y0)&3)*4+((x+x0)&3)]+.5?cs[i+1]:cs[i],o=(y*w+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}}
+  g.putImageData(img,x0,y0);
+}
+function disc(g,x,y,r,c){g.fillStyle=c;for(let dy=-r;dy<=r;dy++){const w=Math.round(Math.sqrt(r*r-dy*dy));g.fillRect(Math.round(x-w),Math.round(y+dy),2*w+1,1)}}
+function ridge(g,seed,base,amp,col,rim,wav){
+  const r=rng(seed),p=[r()*6,r()*6,r()*6],L=wav||1;
+  for(let x=0;x<W;x++){
+    const n=.55*Math.sin(x/(38*L)+p[0])+.3*Math.sin(x/(17*L)+p[1])+.15*Math.sin(x/(7*L)+p[2]);
+    const y=Math.round(base-amp*(n*.5+.5));R(g,x,y,1,H-y,col);if(rim)R(g,x,y,1,1,rim)}
+}
+function pine(g,x,yb,h,c){
+  for(let t=0;t<3;t++){const top=yb-h+t*h*.27,th=h*.42,mw=(.28+t*.1)*h*.5;
+    for(let j=0;j<th;j++){const hw=Math.max(0,Math.floor(j/th*mw)+(j%3===2?-1:0));R(g,x-hw,top+j,2*hw+1,1,c)}}
+  R(g,x-1,yb-4,3,4,c);
+}
+function house(g,x,yb,w,h,wall,roof,win,lit,r){
+  R(g,x,yb-h,w,h,wall);
+  for(let i=0;;i++){const ww=w+2-4*i;if(ww<=0)break;R(g,x-1+2*i,yb-h-1-i,ww,1,roof)}
+  R(g,x+Math.round(w*.68),yb-h-Math.round(w/4)-2,2,4,roof);
+  const n=w>11?2:1;for(let i=0;i<n;i++){const wx=x+Math.round(w*(n===1?.4:.2+i*.45)),wy=yb-h+Math.round(h*.3);R(g,wx,wy,2,2,r()<lit?win:roof)}
+}
 
-const sleep=()=>{
-  cat.classList.remove('on');
-  kitty.src='kat-rekken.png';kitty.className='kitty awake';
-  timer=setTimeout(()=>{kitty.src='kat-slapen.png';kitty.className='kitty sleep';kitty.alt='Doortje ligt te slapen in haar mandje';cat.setAttribute('aria-label','Maak Doortje wakker')},900);
-};
-cat.addEventListener('click',()=>{
-  clearTimeout(timer);
-  hint.classList.add('gone');
-  kitty.src='kat-zitten.png';kitty.className='kitty awake';kitty.alt='Doortje zit rechtop in haar mandje';
-  bubble.textContent=lines[n++%lines.length];
-  cat.classList.add('on');cat.setAttribute('aria-label','Doortje is wakker');
-  timer=setTimeout(sleep,3200);
+/* ---------- layers ---------- */
+const scenes={s1:[],s2:[],s3:[]};
+function layer(sc,d,draw){
+  const el=document.createElement('div');el.className='ly';
+  const cv=document.createElement('canvas');el.appendChild(cv);
+  $(sc).appendChild(el);const L={el,cv,d,draw};scenes[sc].push(L);return L;
+}
+const geo={};
+
+/* scene 1: outside at sunset */
+const hy=()=>Math.round(H*(W>H*1.2?.7:.64));
+layer('s1',.02,g=>{
+  grad(g,0,0,W,hy()+14,['#ff8a00','#ff9d14','#ffb21a','#ffc93a','#ffdd78','#ffecb0']);
+  const sx=Math.round(cx+Math.min(W*.24,92)),sy=hy()-30,sr=Math.max(14,Math.min(26,Math.round(W*.07)));
+  disc(g,sx,sy,sr+3,'#fff0bf');disc(g,sx,sy,sr,'#fff8dd');
+  const r=rng(7);g.fillStyle='#d9702a';for(let i=0;i<5;i++){const bx=sx-30-r()*60,by=sy-18-r()*30;R(g,bx,by,1,1);R(g,bx+1,by+1,1,1);R(g,bx+2,by,1,1);R(g,bx-1,by-1,1,1);R(g,bx+3,by-1,1,1)}
+});
+layer('s1',.12,g=>{ridge(g,3,hy()-14,Math.min(30,H*.13),'#f29a36','#ffc25c',1.3)});
+layer('s1',.3,g=>{ridge(g,11,hy()-1,13,'#e27b28','#f29a45',.8)});
+layer('s1',.55,g=>{
+  const y0=hy()+5;R(g,0,y0,W,H-y0,'#c4622a');const r=rng(5);
+  for(let x=-6;x<W;){const w=8+Math.floor(r()*7),h=6+Math.floor(r()*5);house(g,x,y0+2+Math.floor(r()*2),w,h,'#b8572a','#9b4521','#ffd36b',.45,r);x+=w+3+Math.floor(r()*8)}
+});
+layer('s1',1,g=>{
+  const top=hy()+13,r=rng(9);
+  for(let x=0;x<W;x++){const y=Math.round(top+((x-cx)/(W*.5))**2*16);R(g,x,y,1,H-y,'#9a4422');R(g,x,y,1,1,'#b0552b')}
+  const hw=38,hh=24,hx=Math.round(cx-hw/2),hb=top+1;
+  house(g,hx-46,hb+5,20,14,'#a24826','#7d3519','#ffd36b',.5,r);
+  house(g,hx+hw+22,hb+4,22,15,'#a24826','#7d3519','#ffd36b',.6,r);
+  const ww=10,wh=8,wx=hx+hw-16,wy=hb-hh+7;
+  disc(g,wx+ww/2,wy+wh/2,18,'rgba(255,236,160,.10)');disc(g,wx+ww/2,wy+wh/2,12,'rgba(255,236,160,.14)');
+  R(g,hx,hb-hh,hw,hh,'#b5532a');R(g,hx,hb-hh,1,hh,'#c96a36');
+  for(let i=0;;i++){const w=hw+4-4*i;if(w<=0)break;R(g,hx-2+2*i,hb-hh-1-i,w,1,i===0?'#5e2a17':'#7d3519')}
+  R(g,hx+7,hb-hh-11,4,7,'#7d3519');
+  R(g,hx+5,hb-11,7,11,'#5e2a17');R(g,hx+10,hb-6,1,1,'#ffc21a');
+  R(g,wx-1,wy-1,ww+2,wh+2,'#5e2a17');R(g,wx,wy,ww,wh,'#fff1b8');
+  R(g,wx+1,wy+wh-3,3,3,'#9a4422');R(g,wx+2,wy+wh-5,2,2,'#9a4422');R(g,wx+6,wy+wh-3,3,2,'#7aa4ff');
+  R(g,wx+ww/2,wy,1,wh,'#e8b95a');R(g,wx,wy+wh/2,ww,1);
+  R(g,wx-2,wy+wh+1,ww+4,1,'#7d3519');
+  geo.f1=[wx+ww/2,wy+wh/2];geo.z1=1.5*Math.max(W/ww,H/wh);
+  for(let i=0;i<4;i++)R(g,hx+8+i%2,hb-hh-14-i*3,2+i%2,2,'rgba(255,214,150,'+(.5-i*.1)+')');
+  for(let x=hx-60;x<hx+hw+60;x+=5){if(x>hx-2&&x<hx+hw+2)continue;const y=Math.round(top+((x-cx)/(W*.5))**2*16);R(g,x,y-4,1,4,'#7d3519');R(g,x,y-3,5,1)}
+});
+layer('s1',1.7,g=>{
+  const yb=Math.round(H*.93),r=rng(21),sides=[[0,W*.27],[W*.73,W]];
+  for(const c of['#7a3a1e','#5e2716'])for(const[a,b]of sides)for(let x=a;x<b;x+=9+r()*12){pine(g,Math.round(x),yb+(c==='#5e2716'?2:-6),Math.round(H*.22+r()*H*.2),c)}
+});
+layer('s1',2.6,g=>{
+  const r=rng(33);for(let x=0;x<W;x++){const y=Math.round(H*.9+Math.sin(x/9)*1.5+Math.sin(x/23)*2);R(g,x,y,1,H-y,'#3d1a0e');if(r()<.18)R(g,x,y-1-Math.floor(r()*3),1,3)}
+  R(g,0,Math.round(H*.965),W,H,'#2a1209');
 });
 
-const d=new Date(),days=['zo','ma','di','wo','do','vr','za'],hm=d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
-$('clock1').textContent=days[d.getDay()]+' '+hm;
-$('clock2').textContent=hm;
-for(const s of ['kat-zitten.png','kat-rekken.png']){const i=new Image();i.src=s}
+/* scene 2: the room */
+function room(){
+  const deskY=Math.round(H*.74),sw=Math.min(Math.round(W*.46),168),sh=Math.round(sw*.6),mx=Math.round(cx-sw/2),my=deskY-12-sh;
+  let ww=Math.min(64,Math.round(W*.26)),wh=Math.round(ww*.95),wx=mx-ww-20,wy=Math.max(10,my-6);
+  if(wx<8){wx=8;wy=Math.max(10,my-wh-16)}
+  return{deskY,sw,sh,mx,my,ww,wh,wx,wy};
+}
+function mini(g,x,y,w,h){
+  grad(g,x,y,w,h,['#1f55e6','#2f6bff','#79a3ff']);
+  disc(g,x+w-8,y+6,3,'#ffc21a');
+  R(g,x+w*.15,y+h*.22,w*.16,2,'#fff');R(g,x+w*.5,y+h*.32,w*.12,2,'#fff');
+  R(g,x,y+h*.72,w,h*.28,'#1fd3a0');R(g,x,y+h*.86,w,h*.14,'#16b386');
+  if(OS==='win'){R(g,x,y+h-4,w,4,'#1d2a4d');R(g,x+w*.8,y+h-11,7,5,'#a8703d');R(g,x+w*.8+1,y+h-13,5,2,'#fff6ee')}
+  else{const dw=w*.42,dx=x+w/2-dw/2-4;R(g,dx,y+h-6,dw,4,'rgba(255,255,255,.55)');['#ff5da2','#ffc21a','#ff8a00','#1fd3a0'].forEach((c,i)=>R(g,dx+2+i*(dw/4),y+h-5,2,2,c));R(g,dx+dw+3,y+h-6,6,4,'#a8703d');R(g,dx+dw+4,y+h-8,4,2,'#fff6ee')}
+}
+layer('s2',.35,g=>{
+  const m=room();R(g,0,0,W,H,'#3b2620');for(let x=0;x<W;x+=7)R(g,x,0,1,H,'#43291f');
+  const{wx,wy,ww,wh}=m;
+  grad(g,wx,wy,ww,wh,['#121a36','#1d2a4d','#2c3f72']);
+  const r=rng(4);for(let i=0;i<ww*wh/40;i++)R(g,wx+r()*ww,wy+r()*wh*.6,1,1,'#fff3c4');
+  disc(g,wx+ww*.7,wy+wh*.28,5,'#fff3c4');disc(g,wx+ww*.7+3,wy+wh*.28-2,4,'#1a2546');
+  for(let x=wx;x<wx+ww;){const bw=Math.min(7+Math.floor(r()*8),wx+ww-x),bh=4+Math.floor(r()*7);R(g,x,wy+wh-bh,bw,bh,'#0e1428');if(r()<.5)R(g,x+2,wy+wh-bh+2,1,1,'#ffd36b');x+=bw}
+  R(g,wx-3,wy-3,ww+6,3,'#a8703d');R(g,wx-3,wy+wh,ww+6,3);R(g,wx-3,wy,3,wh);R(g,wx+ww,wy,3,wh);R(g,wx+ww/2-1,wy,2,wh);R(g,wx,wy+wh/2-1,ww,2);
+  R(g,wx-6,wy+wh+3,ww+12,3,'#c98b4e');
+  R(g,wx-12,wy-9,ww+24,2,'#4f2b1b');
+  for(const s of[wx-11,wx+ww+4])for(let i=0;i<7;i++)R(g,s+i,wy-7,1,wh+18,i%2?'#e0458a':'#ff5da2');
+  let sx=m.mx+m.sw+16;if(sx+52>W-4)sx=W-56;const sy=Math.max(14,m.my-6);
+  R(g,sx,sy,50,3,'#a8703d');const bc=['#ff5da2','#1fd3a0','#ffc21a','#2f6bff','#ff8a00','#fff6ee','#ff5da2'];
+  for(let i=0,x=sx+2;x<sx+40;i++){const bw=3+(i%3),bh=9+((i*5)%6);R(g,x,sy-bh,bw,bh,bc[i%bc.length]);R(g,x,sy-bh+2,bw,1,'rgba(0,0,0,.15)');x+=bw+(i===3?3:0)}
+  disc(g,sx+44,sy-4,3,'#1fd3a0');R(g,sx+42,sy-3,5,3,'#ff8a00');
+  const py=sy+12;if(py+18<m.deskY-4){R(g,sx+10,py,26,18,'#ffc21a');R(g,sx+12,py+2,22,14,'#2f6bff');R(g,sx+17,py+7,8,4,'#ff8a00');R(g,sx+25,py+6,3,6);R(g,sx+18,py+8,1,1,'#2a1810')}
+});
+layer('s2',1,g=>{
+  const m=room(),{deskY,sw,sh,mx,my}=m;
+  disc(g,mx+sw/2,my+sh/2,Math.round(sw*.75),'rgba(47,107,255,.07)');disc(g,mx+sw/2,my+sh/2,Math.round(sw*.6),'rgba(47,107,255,.08)');
+  R(g,0,deskY,W,2,'#d9a066');R(g,0,deskY+2,W,H,'#a8703d');R(g,0,deskY+9,W,1,'#8f5d32');R(g,0,deskY+16,W,H,'#73452e');
+  R(g,mx-4,my-4,sw+8,sh+8,'#1a1210');R(g,mx-4,my-4,sw+8,1,'#3a2a24');mini(g,mx,my,sw,sh);
+  R(g,cx-4,my+sh+4,8,deskY-my-sh-4,'#2a1d18');R(g,cx-14,deskY-2,28,2);
+  R(g,cx-30,deskY+5,60,6,'#2a1d18');for(let i=0;i<12;i++){R(g,cx-28+i*5,deskY+6,3,1,'#5a4a43');R(g,cx-27+i*5,deskY+8,3,1)}
+  R(g,cx+36,deskY+6,5,6,'#2a1d18');
+  let ux=mx-22;if(ux<4)ux=mx+6;R(g,ux,deskY-9,8,9,'#ff5da2');R(g,ux+8,deskY-7,2,5);R(g,ux+1,deskY-9,6,1,'#ffb3d3');
+  for(let i=0;i<3;i++)R(g,ux+2+i%2*2,deskY-12-i*3,1,2,'rgba(255,246,238,.45)');
+  let lx=mx+sw+12;if(lx+16>W)lx=W-18;
+  g.fillStyle='rgba(255,214,110,.13)';g.beginPath();g.moveTo(lx+6,deskY-30);g.lineTo(lx-14,deskY);g.lineTo(lx+24,deskY);g.fill();
+  R(g,lx,deskY-2,12,2,'#2a1d18');R(g,lx+5,deskY-24,2,22);
+  R(g,lx+1,deskY-30,12,5,'#ffc21a');R(g,lx+3,deskY-32,8,2,'#ffc21a');R(g,lx+2,deskY-25,10,1,'#fff1b8');
+  geo.f2=[mx+sw/2,my+sh/2];geo.z2=1.35*Math.max(W/sw,H/sh);
+});
+layer('s2',1.9,g=>{
+  R(g,-2,H-20,24,20,'#ff8a00');R(g,-2,H-20,26,3,'#e07400');
+  const r=rng(12);for(let i=0;i<9;i++){const lx=4+r()*22,ly=H-26-r()*H*.3,s=4+Math.floor(r()*5);disc(g,lx,ly,s,i%2?'#145a44':'#0f4a37');R(g,lx-1,ly-s+1,1,s*1.4,'#1fd3a0')}
+});
+
+/* scene 3: the desktop */
+layer('s3',.1,g=>{grad(g,0,0,W,H,['#1f55e6','#2f6bff','#4a80ff','#7aa4ff']);disc(g,W-30,30,12,'#ffd75e');disc(g,W-30,30,9,'#ffc21a')});
+layer('s3',.35,g=>{
+  const cl=(x,y,s)=>{R(g,x,y+4,s*8,5,'#fff');R(g,x+s*2,y,s*4,5);R(g,x+s,y+2,s*6,3);R(g,x+1,y+9,s*8-2,2,'#dfe8ff')};
+  cl(Math.round(W*.08),Math.round(H*.18),3);cl(Math.round(W*.55),Math.round(H*.12),2);cl(Math.round(W*.3),Math.round(H*.34),2);cl(Math.round(W*.78),Math.round(H*.42),2);
+});
+layer('s3',.6,g=>{ridge(g,8,Math.round(H*.8),12,'#1fd3a0','#5fe3bd',1.2);ridge(g,19,Math.round(H*.9),6,'#16b386','#1fd3a0',.8)});
+const L3=layer('s3',1,g=>{
+  const bw=48,bh=19;let bx,by;
+  if(OS==='win'){const th=16;R(g,0,H-th,W,th,'rgba(20,28,58,.88)');const cs=['#fff','#ff5da2','#1fd3a0','#ff8a00','#ffc21a'];for(let i=0;i<5;i++)R(g,cx-35+i*14,H-th+3,10,10,cs[i]);R(g,W-26,H-th+5,18,2,'#fff');R(g,W-24,H-th+9,14,2,'#dfe8ff');bx=W-bw-34;by=H-th-bh-2}
+  else{const dw=Math.min(Math.round(W*.48),176),dh=22;let dx=Math.round(cx-dw/2-(W<300?24:36));if(dx<4)dx=4;const dy=H-dh-6;
+    g.fillStyle='rgba(255,255,255,.42)';g.fillRect(dx+2,dy,dw-4,dh);g.fillRect(dx,dy+2,dw,dh-4);R(g,dx+2,dy,dw-4,1,'rgba(255,255,255,.8)');
+    const cs=['#ff5da2','#fff','#1fd3a0','#ff8a00','#4f2b1b','#ffc21a','#ff3b30','#2f6bff'],n=Math.floor((dw-6)/17);
+    for(let i=0;i<n;i++){const ix=dx+4+i*17;R(g,ix,dy+4,14,14,cs[i%cs.length]);R(g,ix,dy+16,14,2,'rgba(0,0,0,.18)')}
+    R(g,dx+10,dy+dh-2,2,1,'#fff');bx=Math.min(W-bw-14,dx+dw+12);by=H-bh-6}
+  R(g,bx+1,by,bw-2,4,'#4f2b1b');R(g,bx+2,by+1,bw-4,2,'#c98b4e');R(g,bx+3,by+4,bw-6,bh-4,'#4f2b1b');R(g,bx+4,by+4,bw-8,bh-5,'#a8703d');
+  for(let row=0;row<3;row++)for(let x=bx+4+(row%2)*4;x<bx+bw-8;x+=8)R(g,x,by+5+row*4,5,2,'#c98b4e');
+  R(g,bx+5,by+bh,bw-10,2,'rgba(0,0,0,.18)');
+  geo.basket=[bx,by,bw,bh];geo.f3=[cx,H*.5];
+});
+
+/* cat button lives in the focal layer of scene 3 */
+const cat=document.createElement('button');cat.className='cat';cat.id='cat';cat.setAttribute('aria-label','Maak Doortje wakker');
+cat.innerHTML='<span class="bubble" id="bubble" aria-live="polite"></span><span class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span><img id="kitty" alt="Doortje ligt te slapen in haar mandje" src="kat-slapen.png">';
+L3.el.appendChild(cat);
+const kitty=cat.querySelector('#kitty'),bubble=cat.querySelector('#bubble'),hint=$('hint');
+
+function placeCat(){
+  const[bx,by,bw]=geo.basket,w=Math.round(bw*1.25);
+  Object.assign(cat.style,{left:(bx+bw/2-w/2)*S+'px',width:w*S+'px',height:w*S*.85+'px',top:(by+7)*S-w*S*.85+'px'});
+}
+
+/* ---------- build & layout ---------- */
+let off=[0,0];
+function build(){
+  vw=innerWidth;vh=innerHeight;S=Math.max(2,Math.round(Math.min(vw,vh)/215));
+  W=Math.ceil(vw/S)+1;H=Math.ceil(vh/S)+1;cx=Math.round(W/2);
+  off=[(vw-W*S)/2,(vh-H*S)/2];
+  for(const k in scenes)for(const L of scenes[k]){L.cv.width=W;L.cv.height=H;L.el.style.width=W*S+'px';L.el.style.height=H*S+'px';const g=L.cv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);L.draw(g)}
+  placeCat();
+}
+
+/* ---------- camera ---------- */
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const sm=t=>t*t*(3-2*t);
+const texts=[...document.querySelectorAll('.t')].map(el=>({el,a:+el.dataset.a,b:+el.dataset.b}));
+let mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),woke=false;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tmx=e.clientX/vw*2-1;tmy=e.clientY/vh*2-1}},{passive:true});
+
+function place(L,f,z,ox,oy,now){
+  const k=1+(z-1)*L.d;
+  const intro=RM?1:sm(clamp((now-t0-L.d*140)/1100));
+  const qx=off[0]+f[0]*S,qy=off[1]+f[1]*S;
+  const tx=qx-k*f[0]*S+ox*L.d-mx*L.d*7*S;
+  const ty=qy-k*f[1]*S+oy*L.d-my*L.d*4*S+(1-intro)*(24+L.d*46)*S;
+  L.el.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${k.toFixed(4)})`;
+  L.el.style.opacity=L.d>1.2?clamp(1-(k-4)/5):1;
+}
+const vis=(id,on)=>{$(id).style.visibility=on?'visible':'hidden'};
+
+function frame(now){
+  mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+  const P=RM?1:clamp((scrollY-journey.offsetTop)/Math.max(1,journey.offsetHeight-vh));
+  const on1=P<.4;vis('s1',on1);
+  if(on1){const pan=sm(seg(P,0,.12)),e=sm(seg(P,.1,.38)),z=Math.exp(Math.log(geo.z1)*e);
+    for(const L of scenes.s1)place(L,geo.f1,z,0,-pan*20*S,now)}
+  $('flash1').style.opacity=Math.min(seg(P,.31,.37),1-seg(P,.39,.45));
+  const on2=P>.36&&P<.75;vis('s2',on2);
+  if(on2){const pan=seg(P,.4,.56),e=sm(seg(P,.52,.72)),z=Math.exp(Math.log(geo.z2)*e);
+    for(const L of scenes.s2)place(L,geo.f2,z,(.5-pan)*26*S,0,now)}
+  $('flash2').style.opacity=Math.min(seg(P,.665,.71),1-seg(P,.72,.78));
+  const on3=P>.7;vis('s3',on3);
+  if(on3){const e=sm(seg(P,.72,.86)),z=Math.exp(Math.log(2.6)*(1-e));
+    for(const L of scenes.s3)place(L,geo.f3,z,0,0,now)}
+  hint.style.opacity=P>.88&&!woke?1:0;
+  for(const T of texts){const o=Math.min(seg(P,T.a,T.a+.025),1-seg(P,T.b-.025,T.b));T.el.style.opacity=o;T.el.style.transform=`translateY(${((1-o)*14).toFixed(1)}px)`;T.el.style.pointerEvents=o>.6?'auto':'none'}
+  if(P>.86)placeHint();
+  requestAnimationFrame(frame);
+}
+
+function placeHint(){const r=cat.getBoundingClientRect(),st=$('stage').getBoundingClientRect(),hw=hint.offsetWidth;hint.style.left=Math.max(8,r.left-st.left-hw+r.width*.1)+'px';hint.style.top=Math.max(8,r.top-st.top+r.height*.1)+'px'}
+
+/* ---------- cat ---------- */
+const lines=['Water. Nu. Ik kijk.','Ik werd wakker voor dit?','Hmpf.','Je zit al twee uur. Sta op.','Lunch. Ik ook, trouwens.','Ik lag net goed.','Drink. Dan ga ik weer slapen.'];
+let n=0,timer;
+cat.addEventListener('click',()=>{
+  clearTimeout(timer);woke=true;
+  kitty.src='kat-zitten.png';kitty.alt='Doortje zit rechtop in haar mandje';
+  bubble.textContent=lines[n++%lines.length];cat.classList.add('on');cat.setAttribute('aria-label','Doortje is wakker');
+  timer=setTimeout(()=>{cat.classList.remove('on');kitty.src='kat-rekken.png';
+    timer=setTimeout(()=>{kitty.src='kat-slapen.png';kitty.alt='Doortje ligt te slapen in haar mandje';cat.setAttribute('aria-label','Maak Doortje wakker')},900)},3200);
+});
+
+/* ---------- OS ---------- */
+function setOS(os,redraw){
+  OS=os;
+  $('howMac').setAttribute('aria-pressed',os==='mac');$('howWin').setAttribute('aria-pressed',os==='win');
+  $('stepsMac').hidden=os!=='mac';$('stepsWin').hidden=os!=='win';
+  for(const[m,w,box]of[['mac0','win0','btns0'],['mac1','win1','btns1']]){const a=os==='win'?$(w):$(m),b=os==='win'?$(m):$(w);a.classList.add('main');b.classList.remove('main');$(box).prepend(a)}
+  if(redraw)build();
+}
+$('howMac').addEventListener('click',()=>setOS('mac',true));
+$('howWin').addEventListener('click',()=>setOS('win',true));
+
+setOS(OS,false);
+build();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});
+requestAnimationFrame(frame);
 }
 </script>
 </body>
