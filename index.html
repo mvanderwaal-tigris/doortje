@@ -139,7 +139,7 @@ footer{background:var(--deep);color:#cdb9ad;padding:22px max(5vw,16px) 30px;font
 
 <header>
 <a class="brand" href="#"><img src="hoofd.png" alt="">Doortje</a>
-<a class="top-dl" href="#download">Download</a>
+<a class="top-dl" href="#download" data-goatcounter-click="knop-download-bovenaan">Download</a>
 </header>
 
 <div id="journey">
@@ -154,7 +154,7 @@ footer{background:var(--deep);color:#cdb9ad;padding:22px max(5vw,16px) 30px;font
 <h1>Doortje</h1>
 <p>Een kat die op je let. Of je dat nou wilt of niet.</p>
 <div class="scroll-hint">Scroll naar binnen<i></i></div><br>
-<a class="skip" href="#download">of download haar meteen</a>
+<a class="skip" href="#download" data-goatcounter-click="link-meteen-downloaden">of download haar meteen</a>
 </div>
 <div class="t" id="t2" data-a=".11" data-b=".22"><p>Ergens, achter een warm raam…</p></div>
 <div class="t" id="t2b" data-a=".23" data-b=".33"><p>…zit iemand achter een scherm.</p></div>
@@ -218,9 +218,9 @@ footer{background:var(--deep);color:#cdb9ad;padding:22px max(5vw,16px) 30px;font
 <a data-goatcounter-click="download-windows" class="btn" id="win1" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-x64-setup.exe"><b>Download voor Windows</b><span>Windows 10 en 11 · 123 MB · gratis</span></a>
 </div>
 <p class="note">Windows-laptop met ARM-chip (zoals Snapdragon)? <a data-goatcounter-click="download-windows-arm" href="https://github.com/mvanderwaal-tigris/doortje/releases/latest/download/Doortje-1.0.0-windows-arm64-setup.exe">Download de ARM-versie</a> (117 MB).</p>
-<details>
+<details id="warn">
 <summary>Krijg je een waarschuwing bij het openen?</summary>
-Doortje is nog niet bij Apple en Microsoft geregistreerd. Daarom vraagt je computer of je het zeker weet. <a href="#installeren">Doortje legt stap voor stap uit wat je dan doet.</a> Ze verzamelt geen gegevens en gaat niet online.
+Doortje is nog niet bij Apple en Microsoft geregistreerd. Daarom vraagt je computer of je het zeker weet. <a href="#installeren" data-goatcounter-click="link-naar-uitleg">Doortje legt stap voor stap uit wat je dan doet.</a> Ze verzamelt geen gegevens en gaat niet online.
 </details>
 </div>
 </section>
@@ -230,6 +230,7 @@ Doortje is nog niet bij Apple en Microsoft geregistreerd. Daarom vraagt je compu
 <script>
 {
 const $=id=>document.getElementById(id);
+const gc=n=>{try{window.goatcounter?.count?.({path:n,title:n,event:true})}catch(e){}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const journey=$('journey');
 let S,W,H,vw,vh,cx,OS=/Windows/i.test(navigator.userAgent)?'win':'mac';
@@ -511,7 +512,7 @@ function idleLoop(){clearTimeout(idle);idle=setTimeout(()=>{if(cur!=='slapen'||R
 cat.addEventListener('pointerenter',()=>{if(cur==='slapen'){set('kijkt')}});
 cat.addEventListener('pointerleave',()=>{if(cur==='kijkt')set('slapen')});
 cat.addEventListener('click',()=>{
-  clearTimeout(timer);clearTimeout(idle);woke=true;
+  clearTimeout(timer);clearTimeout(idle);woke=true;gc('doortje-geklikt');
   set('zitten');label('Doortje zit rechtop in haar mandje','Doortje is wakker');
   cat.classList.remove('hop');void cat.offsetWidth;cat.classList.add('hop');
   bubble.textContent=lines[n++%lines.length];cat.classList.add('on');
@@ -529,8 +530,9 @@ function setOS(os,redraw){
   for(const[m,w,box]of[['mac0','win0','btns0'],['mac1','win1','btns1']]){const a=os==='win'?$(w):$(m),b=os==='win'?$(m):$(w);a.classList.add('main');b.classList.remove('main');$(box).prepend(a)}
   if(redraw)build();
 }
-$('howMac').addEventListener('click',()=>setOS('mac',true));
-$('howWin').addEventListener('click',()=>setOS('win',true));
+$('howMac').addEventListener('click',()=>{setOS('mac',true);gc('uitleg-mac')});
+$('howWin').addEventListener('click',()=>{setOS('win',true);gc('uitleg-windows')});
+$('warn').addEventListener('toggle',e=>{if(e.target.open)gc('waarschuwing-uitgeklapt')});
 
 setOS(OS,false);
 build();
